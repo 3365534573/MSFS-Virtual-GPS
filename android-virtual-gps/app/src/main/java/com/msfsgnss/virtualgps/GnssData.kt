@@ -6,14 +6,14 @@ import org.json.JSONObject
  * Parsed GNSS sample pushed by the Python MSFS sender.
  * JSON shape:
  * {"timestamp":..., "gps":{"latitude":...,"longitude":...,"altitude_m":...,
- *   "ground_speed_kt":...,"true_track_deg":...,"mag_track_deg":...,
+ *   "ground_speed_kmph":...,"true_track_deg":...,"mag_track_deg":...,
  *   "vertical_speed_fps":...,"utc_time_s":...,"magvar_deg":...}}
  */
 data class GnssData(
     val latitude: Double,
     val longitude: Double,
     val altitudeM: Double,
-    val groundSpeedKt: Double,
+    val groundSpeedKmph: Double,
     val trueTrackDeg: Double,
     val magTrackDeg: Double,
     val verticalSpeedFps: Double?,
@@ -29,7 +29,7 @@ data class GnssData(
                 latitude = d("latitude"),
                 longitude = d("longitude"),
                 altitudeM = d("altitude_m"),
-                groundSpeedKt = d("ground_speed_kt"),
+                groundSpeedKmph = d("ground_speed_kmph"),
                 trueTrackDeg = d("true_track_deg"),
                 magTrackDeg = d("mag_track_deg"),
                 verticalSpeedFps = dn("vertical_speed_fps"),

@@ -86,8 +86,8 @@ class MockLocationProvider(private val context: Context) {
             latitude = data.latitude
             longitude = data.longitude
             if (!data.altitudeM.isNaN()) altitude = data.altitudeM
-            // knots -> m/s
-            if (!data.groundSpeedKt.isNaN()) speed = (data.groundSpeedKt * 0.5144444).toFloat()
+            // km/h -> m/s
+            if (!data.groundSpeedKmph.isNaN()) speed = (data.groundSpeedKmph / 3.6).toFloat()
             if (!data.trueTrackDeg.isNaN()) bearing = data.trueTrackDeg.toFloat()
             accuracy = 1.0f
             time = System.currentTimeMillis()

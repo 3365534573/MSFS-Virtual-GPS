@@ -136,7 +136,8 @@ class MainActivity : ComponentActivity() {
             state.lastGnss?.let { g ->
                 Text("最近位置", style = MaterialTheme.typography.titleMedium)
                 Text("纬度 %.6f  经度 %.6f".format(g.latitude, g.longitude))
-                Text("高度 %.1f m  地速 %.1f kt".format(g.altitudeM, g.groundSpeedKt))
+                Text("高度 %.1f m".format(g.altitudeM))
+                Text("地速 %.1f km/h".format(g.groundSpeedKmph))
                 Text("真航向 %.1f°  磁航向 %.1f°".format(g.trueTrackDeg, g.magTrackDeg))
             }
 

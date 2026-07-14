@@ -16,6 +16,7 @@ Usage:
 import argparse
 import json
 import logging
+import math
 import socket
 import sys
 import time
@@ -25,7 +26,7 @@ GPS_FIELDS = [
     ("GPS_POSITION_LAT", "latitude"),
     ("GPS_POSITION_LON", "longitude"),
     ("GPS_POSITION_ALT", "altitude_m"),
-    ("GPS_GROUND_SPEED", "ground_speed_kt"),
+    ("GPS_GROUND_SPEED", "ground_speed_kmph"),
     ("GPS_GROUND_TRUE_TRACK", "true_track_deg"),
     ("GPS_GROUND_MAGNETIC_TRACK", "mag_track_deg"),
     ("GPS_VERTICAL_SPEED", "vertical_speed_fps"),
@@ -89,6 +90,15 @@ def read_gps(aq):
             out[key] = float(raw)
         except (TypeError, ValueError):
             out[key] = None
+    # GPS_GROUND_SPEED returns m/s (per SimConnect library); convert to km/h
+    ms = out.get("ground_speed_kmph")
+    if ms is not None:
+        out["ground_speed_kmph"] = ms * 3.6
+    # GPS_GROUND_TRUE_TRACK / GPS_GROUND_MAGNETIC_TRACK / GPS_MAGVAR return radians; convert to degrees
+    for k in ("true_track_deg", "mag_track_deg", "magvar_deg"):
+        v = out.get(k)
+        if v is not None:
+            out[k] = math.degrees(v)
     return out
 
 
