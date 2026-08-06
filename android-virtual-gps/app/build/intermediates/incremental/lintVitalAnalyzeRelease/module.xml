@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="F:\Files\MSFS\android-virtual-gps\app"
+    name=":app"
+    type="APP"
+    maven="VirtualGps:app:unspecified"
+    agpVersion="8.5.2"
+    buildFolder="build"
+    bootClassPath="C:\Users\Public\Android_SDK\platforms\android-34\android.jar;C:\Users\Public\Android_SDK\build-tools\34.0.0\core-lambda-stubs.jar"
+    javaSourceLevel="1.8"
+    compileTarget="android-34"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

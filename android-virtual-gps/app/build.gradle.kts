@@ -22,6 +22,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Use debug keystore for release signing (personal-use app)
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
